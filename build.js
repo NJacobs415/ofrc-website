@@ -77,6 +77,36 @@ function compile(page) {
   return html;
 }
 
+/* ---------- site header: one definition, placed where a page has <!-- site-header --> ---------- */
+const PHONE = { label: '407-495-1075', href: 'tel:+14074951075' };
+function siteHeader(page) {
+  const v2 = page.file.includes(`${path.sep}v2${path.sep}`) ? '/v2' : '';
+  const ledger = `<div class="site-ledger"><div class="site-ledger__in">
+<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Sunset cruises &middot; $45 per guest</span></div>
+<a href="${PHONE.href}">${PHONE.label}</a>
+</div></div>`;
+  const brand = (href) => `<a class="site-brand" href="${href}"><span class="site-brand__top">Old Florida</span><span class="site-brand__name">Riverboat Co.</span></a>`;
+  if (page.nav === 'compact') {
+    return `${ledger}
+<header class="site-header site-header--static"><div class="site-header__in">
+${brand(`${v2}/`)}
+<nav class="site-nav" aria-label="Help"><a href="${v2}/">Back to the site</a><a href="${PHONE.href}">Need help? ${PHONE.label}</a></nav>
+</div></header>`;
+  }
+  const home = page.nav === 'home';
+  const links = home
+    ? [['#sailings', 'Sailings'], ['#lillie', 'The Lillie'], ['#charters', 'Charters &amp; Weddings'], ['#crew', 'Our Family'], ['#visit', 'Plan Your Visit']]
+    : [[`${v2}/sunset-cruise/`, 'Sunset'], [`${v2}/day-cruise/`, 'Day'], ['/private-charters/', 'Charters'], ['/weddings/', 'Weddings'], ['/our-story/', 'Our Story'], ['/plan-your-visit/', 'Visit'], ['/contact/', 'Contact']];
+  const nav = links.map(([href, label]) => `<a href="${href}"${href === page.route ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  return `${ledger}
+<header class="site-header" id="site-header"><div class="site-header__in">
+${brand(home ? '#top' : `${v2}/`)}
+<nav class="site-nav" aria-label="Main">${nav}</nav>
+<a class="site-cta" href="${home ? '#sailings' : `${v2}/book/`}">Book a Cruise</a>
+</div></header>
+<script>(function(){var h=document.getElementById('site-header');function f(){h.classList.toggle('is-scrolled',window.scrollY>340)}window.addEventListener('scroll',f,{passive:true});f()})();</script>`;
+}
+
 /* ---------- layout ---------- */
 function layout(page, bodyHtml) {
   const scripts = [];
@@ -119,7 +149,9 @@ for (const p of pages) {
 
 const problems = [];
 for (const p of pages) {
-  const html = layout(p, p.logic ? compile(p) : p.body);
+  if (!p.body.includes('<!-- site-header -->')) throw new Error(`${p.file}: missing the <!-- site-header --> marker`);
+  if (!['home', 'site', 'compact'].includes(p.nav)) throw new Error(`${p.file}: nav must be home, site or compact`);
+  const html = layout(p, (p.logic ? compile(p) : p.body).replace('<!-- site-header -->', siteHeader(p)));
   const file = p.route.endsWith('/') ? path.join(OUT, p.route, 'index.html') : path.join(OUT, p.route);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

@@ -5,3 +5,36 @@ a{color:#B5301C}a:hover{color:#7E1F11}
 @keyframes lillie-shimmer{from{transform:scaleX(1)}to{transform:scaleX(0.72)}}
 @media (prefers-reduced-motion: reduce){.lillie-wheel,.lillie-bob,.lillie-shimmer{animation:none !important}}
 @media (max-width: 760px){.lillie-brand{order:-1;flex-basis:100% !important}.lillie-stagger{margin-top:0 !important}.lillie-herofoot{background:#111C28;padding:24px !important;max-width:none !important}}
+
+/* ---------- site header: ledger bar + navigation (built by build.js from the `nav:` line of each page) ---------- */
+.site-ledger{background:#0C1520;border-bottom:1px solid rgba(247,245,240,.1);font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;color:#C5CFD8;font-size:11.5px;font-weight:500;line-height:1.5;letter-spacing:.14em;text-transform:uppercase}
+.site-ledger__in{max-width:1240px;margin:0 auto;padding:9px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px}
+.site-ledger__left{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.site-ledger__dot{width:6px;height:6px;border-radius:50%;background:#F6C56F}
+.site-ledger__sep{color:rgba(247,245,240,.3)}
+.site-ledger a{color:#F7F5F0;text-decoration:none;font-variant-numeric:tabular-nums;border-bottom:1px solid transparent}
+.site-ledger a:hover{color:#F6C56F;border-bottom-color:#F6C56F}
+.site-header{position:sticky;top:0;z-index:50;background:#111C28;border-bottom:1px solid rgba(247,245,240,.1);font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;line-height:1.4;color:#F7F5F0}
+.site-header--static{position:static}
+.site-header__in{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box;min-height:78px;display:flex;align-items:center;gap:12px 40px}
+.site-brand{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#F7F5F0}
+.site-brand:hover{color:#F7F5F0}
+.site-brand__top{font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#C5CFD8}
+.site-brand__name{font-family:'Bodoni Moda','Didot','Times New Roman',serif;font-style:italic;font-weight:500;font-size:28px;line-height:1}
+.site-nav{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-end;gap:0 30px;font-size:15px;font-weight:500}
+.site-nav a{color:#E4E8EC;text-decoration:none;padding:10px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.site-nav a:hover{color:#F6C56F}
+.site-nav a[aria-current="page"]{color:#F7F5F0;border-bottom-color:#F6C56F}
+.site-cta{flex:0 0 auto;text-decoration:none;border:1px solid rgba(246,197,111,.6);color:#F6C56F;font-size:14.5px;font-weight:600;padding:11px 20px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.site-cta:hover,.site-header.is-scrolled .site-cta{background:#F6C56F;border-color:#F6C56F;color:#111C28}
+@media (max-width: 920px){
+.site-header__in{flex-wrap:wrap;justify-content:space-between;padding-top:12px;min-height:0;gap:10px 24px}
+.site-nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:0 26px;margin:0 -32px;padding:0 32px;border-top:1px solid rgba(247,245,240,.1);overflow-x:auto;scrollbar-width:none}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{padding:12px 0}
+.site-header--static .site-header__in{padding-bottom:12px}
+.site-ledger__more{display:none}
+}
+@media (prefers-reduced-motion: reduce){.site-cta{transition:none}}
+
+[id]{scroll-margin-top:90px}

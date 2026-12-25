@@ -73,9 +73,16 @@ Each page is one file in `src/pages/<group>/`:
 <!--
 title: Sunset Cruise, Old Florida Riverboat Co.
 route: /sunset-cruise/
+nav: site
 -->
+<!-- site-header -->
 ...the page's HTML, styled inline...
 ```
+
+- The ledger bar and navigation are defined once, in `siteHeader()` in `build.js` and the
+  `.site-*` rules in `src/css/site.css`. A page places them with `<!-- site-header -->` and
+  picks a variant with `nav:` (`home` for in-page anchors, `site` for the full menu,
+  `compact` for the booking pages).
 
 - Links are plain site paths (`/book/`, `/private-charters/`).
 - Photos and the hero video are in `public/assets/` and referenced as `/assets/...`.
