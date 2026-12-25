@@ -59,3 +59,11 @@ a{color:#B5301C}a:hover{color:#7E1F11}
 .crew-card .crew-text p{margin-top:8px;font-size:15.5px}
 @media (max-width: 900px){.crew-roster__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 560px){.crew-lead{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:20px}.crew-roster__row{gap:32px 20px}.crew-name{font-size:24px}.crew-card .crew-name{font-size:21px}}
+
+/* ---------- small shared touches ---------- */
+@media (min-width: 1060px){.trust-strip>span+span{border-left:1px solid rgba(17,28,40,.14);padding-left:28px !important}}
+.occ-row{position:relative;opacity:.78;transition:opacity .15s}
+.occ-row:hover,.occ-row:focus-visible,.occ-row[style*="font-style: italic"]{opacity:1}
+.occ-row::after{content:"\2192";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.55em;opacity:0;transition:opacity .15s}
+.occ-row:hover::after,.occ-row[style*="font-style: italic"]::after{opacity:.75}
+@media (prefers-reduced-motion: reduce){.occ-row,.occ-row::after{transition:none}}
