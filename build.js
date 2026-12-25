@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+/* Zero-dependency static build. `node build.js` -> _site/
+ *
+ * Launch version (FareHarbor booking) builds at /.
+ * Held version (BizMate ticketing) builds at /v2/.
+ * Shared pages are built once, at /.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const OUT = '_site';
+/* PREVIEW keeps the whole site out of search engines. Set PREVIEW=false only for the public launch. */
+const PREVIEW = process.env.PREVIEW !== 'false';
+
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap';
+const css = fs.readFileSync('src/css/site.css', 'utf8');
+const runtime = fs.readFileSync('src/js/runtime.js', 'utf8');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+const get = (v, k) => k.split('.').reduce((o, p) => (o == null ? o : o[p]), v);
+const fill = (t, v) => t.replace(HOLE, (_, k) => { const x = get(v, k); return x == null || typeof x === 'function' ? '' : String(x); });
+const VOID = new Set(['img', 'input', 'br', 'hr', 'meta', 'link', 'source', 'path', 'circle', 'rect', 'line', 'ellipse', 'polygon', 'polyline', 'use']);
+
+/* ---------- read a page source ---------- */
+function readPage(file) {
+  const raw = fs.readFileSync(file, 'utf8');
+  const head = raw.match(/^<!--\n([\s\S]*?)\n-->\n/);
+  if (!head) throw new Error(`${file}: missing the title/route comment at the top`);
+  const meta = Object.fromEntries(head[1].split('\n').map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
+  let body = raw.slice(head[0].length);
+  let logic = null;
+  const m = body.match(/<script type="text\/x-logic">\n([\s\S]*?)\n<\/script>\s*$/);
+  if (m) { logic = m[1]; body = body.slice(0, m.index); }
+  return { file, ...meta, body: body.trim(), logic };
+}
+
+/* ---------- compile {{holes}} into data- bindings the runtime updates ---------- */
+function compile(page) {
+  const Base = class { constructor() { this.state = {}; this.props = {}; } setState(p) { Object.assign(this.state, p); } };
+  const Component = new Function('DCLogic', `${page.logic}\nreturn Component;`)(Base);
+  const vals = new Component().renderVals();
+  const tokens = page.body.match(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<\/?[a-zA-Z][^>]*>|[^<]+/g);
+  const stack = [];
+  const out = [];
+  tokens.forEach((tok, i) => {
+    if (tok.startsWith('<!--') || tok.startsWith('<script')) { out.push(tok); return; }
+    if (tok.startsWith('</')) { stack.pop(); out.push(tok); return; }
+    if (tok.startsWith('<')) {
+      const name = tok.match(/^<([a-zA-Z0-9-]+)/)[1].toLowerCase();
+      const bound = {};
+      let tag = tok.replace(/\s(on[A-Z]\w*)="\{\{\s*([\w.$]+)\s*\}\}"/g, (_, ev, fn) => ` data-on-${ev.slice(2).toLowerCase()}="${fn}"`);
+      tag = tag.replace(/\s([^\s=<>]+)="([^"]*)"/g, (full, attr, val) => {
+        if (!val.includes('{{')) return full;
+        bound[attr] = val;
+        return ` ${attr}="${esc(fill(val, vals))}"`;
+      });
+      if (Object.keys(bound).length) tag = tag.replace(/(\/?>)$/, ` data-a="${esc(JSON.stringify(bound))}"$1`);
+      if (!VOID.has(name) && !tok.endsWith('/>')) stack.push(out.length);
+      out.push(tag);
+      return;
+    }
+    if (!tok.includes('{{')) { out.push(tok); return; }
+    /* text with holes: bind the parent when this text is its only child, otherwise wrap in a span */
+    const parent = stack[stack.length - 1];
+    const only = parent === out.length - 1 && tokens[i + 1] && tokens[i + 1].startsWith('</');
+    if (only) {
+      out[parent] = out[parent].replace(/(\/?>)$/, ` data-tt="${esc(tok)}"$1`);
+      out.push(esc(fill(tok, vals)));
+    } else {
+      out.push(tok.replace(/([^{]*)(\{\{\s*[\w.$]+\s*\}\})/g, (_, pre, hole) => `${pre}<span data-tt="${esc(hole)}">${esc(fill(hole, vals))}</span>`));
+    }
+  });
+  const html = out.join('');
+  const leftover = html.replace(/data-(tt|a)="[^"]*"/g, '').match(HOLE);
+  if (leftover) throw new Error(`${page.file}: unbound holes ${leftover.join(' ')}`);
+  return html;
+}
+
+/* ---------- layout ---------- */
+function layout(page, bodyHtml) {
+  const scripts = [];
+  if (page.logic) scripts.push(`<script>\n${runtime}\n${page.logic}\nmountLogic(Component);\n</script>`);
+  if (bodyHtml.includes('elfsight-app-')) scripts.push('<script src="https://elfsightcdn.com/platform.js" async></script>');
+  if (bodyHtml.includes('fareharbor.com/embeds')) scripts.push('<script src="https://fareharbor.com/embeds/api/v1/?autolightframe=yes"></script>');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)}</title>
+${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${esc(FONTS)}">
+<style>
+${css}</style>
+</head>
+<body>
+${bodyHtml}
+${scripts.join('\n')}
+</body>
+</html>
+`;
+}
+
+/* ---------- build ---------- */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+fs.cpSync('public', OUT, { recursive: true });
+
+const pages = ['launch', 'shared', 'v2'].flatMap((g) =>
+  fs.readdirSync(path.join('src/pages', g)).filter((f) => f.endsWith('.html')).sort().map((f) => readPage(path.join('src/pages', g, f))));
+
+const routes = new Set();
+for (const p of pages) {
+  if (routes.has(p.route)) throw new Error(`two pages claim the route ${p.route}`);
+  routes.add(p.route);
+}
+
+const problems = [];
+for (const p of pages) {
+  const html = layout(p, p.logic ? compile(p) : p.body);
+  const file = p.route.endsWith('/') ? path.join(OUT, p.route, 'index.html') : path.join(OUT, p.route);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+
+  /* checks: the build fails if any of these regress */
+  if (PREVIEW && !html.includes('name="robots" content="noindex, nofollow"')) problems.push(`${p.file}: missing noindex`);
+  if (/\.dc\.html|\/_blob\//.test(html)) problems.push(`${p.file}: design-canvas link or asset left in the page`);
+  for (const m of html.matchAll(/\s(?:href|src|poster)="(\/[^"#?]*)[^"]*"/g)) {
+    const u = m[1];
+    if (routes.has(u)) continue;
+    if (fs.existsSync(path.join(OUT, u)) && fs.statSync(path.join(OUT, u)).isFile()) continue;
+    problems.push(`${p.file}: broken link or asset ${u}`);
+  }
+}
+for (const f of ['robots.txt', '_headers']) if (!fs.existsSync(path.join(OUT, f))) problems.push(`public/${f} is missing`);
+
+if (problems.length) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}
+console.log(`built ${pages.length} pages to ${OUT}/ (${PREVIEW ? 'private preview: noindex' : 'PUBLIC: indexable'})`);

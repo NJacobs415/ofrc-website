@@ -1,0 +1,7 @@
+body{margin:0}
+a{color:#B5301C}a:hover{color:#7E1F11}
+@keyframes lillie-wheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes lillie-bob{from{transform:translateY(0px)}to{transform:translateY(1.6px)}}
+@keyframes lillie-shimmer{from{transform:scaleX(1)}to{transform:scaleX(0.72)}}
+@media (prefers-reduced-motion: reduce){.lillie-wheel,.lillie-bob,.lillie-shimmer{animation:none !important}}
+@media (max-width: 760px){.lillie-brand{order:-1;flex-basis:100% !important}.lillie-stagger{margin-top:0 !important}.lillie-herofoot{background:#111C28;padding:24px !important;max-width:none !important}}

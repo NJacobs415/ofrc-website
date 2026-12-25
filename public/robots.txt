@@ -1,0 +1,6 @@
+# Old Florida Riverboat Co. private preview build.
+# This is a client review site. It must not be indexed until launch.
+User-agent: *
+Disallow: /
+
+# No sitemap is published until launch.

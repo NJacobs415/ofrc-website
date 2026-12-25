@@ -1,0 +1,222 @@
+<!--
+title: Book a Cruise, Old Florida Riverboat Co.
+route: /v2/book/
+-->
+<div style="background: #F7F5F0; color: #111C28; font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6">
+
+<!-- Announcement -->
+<div style="background: #111C28; color: #F7F5F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 14px">
+<span>Sunset cruises from St. Cloud Lakefront Park, $45 per guest</span>
+<a href="tel:+14074951075" style="color: #F7F5F0; text-underline-offset: 4px">407-495-1075</a>
+</div>
+</div>
+
+
+<!-- Compact header -->
+<section id="top" style="background: #111C28; color: #F7F5F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="/v2/" style="text-decoration: none; color: #F7F5F0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase">Old Florida</span>
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 1">Riverboat Co.</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<a href="/v2/" style="color: #F7F5F0; text-underline-offset: 5px; padding: 12px 0">Back to the site</a>
+<a href="tel:+14074951075" style="color: #F7F5F0; text-underline-offset: 5px; padding: 12px 0">Need help? 407-495-1075</a>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 21px; color: #C5CFD8">Boarding at St. Cloud Lakefront Park</span>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(46px, 6.4vw, 96px); line-height: 0.95; letter-spacing: -0.025em">Reserve your <em style="font-style: italic; color: #F6C56F">seats.</em></h1>
+</div>
+<div aria-hidden="true"><div style="height: 12px; background: #1A2740"></div><div style="height: 10px; background: #2C3157"></div><div style="height: 8px; background: #54375C"></div><div style="height: 7px; background: #8A3B4C"></div><div style="height: 6px; background: #C24A2C"></div><div style="height: 5px; background: #EC8F45"></div></div>
+</section>
+
+<section>
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px 120px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px 72px; align-items: flex-start">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 1</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Choose your cruise</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Friday to Sunday · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$45 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
+<button type="button" onClick="{{ pickDay }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{DayBg}}; color: {{DayFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Day Cruise</span><span style="font-size: 15px">60 minutes · Saturday and Sunday · family-friendly</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$35 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
+</div>
+<span style="font-size: 15px; color: #33414A">Planning something private? <a href="/private-charters/" style="text-underline-offset: 4px">Charters</a>, <a href="/weddings/" style="text-underline-offset: 4px">weddings</a> and <a href="/group-outings/" style="text-underline-offset: 4px">group outings</a> are arranged by inquiry.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 2</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Choose your date</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ pickDate0 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date0Bg}}; color: {{date0Fg}}"><span style="font-size: 14px; font-weight: 600">{{date0Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date0Day}}</span></button><button type="button" onClick="{{ pickDate1 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date1Bg}}; color: {{date1Fg}}"><span style="font-size: 14px; font-weight: 600">{{date1Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date1Day}}</span></button><button type="button" onClick="{{ pickDate2 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date2Bg}}; color: {{date2Fg}}"><span style="font-size: 14px; font-weight: 600">{{date2Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date2Day}}</span></button><button type="button" onClick="{{ pickDate3 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date3Bg}}; color: {{date3Fg}}"><span style="font-size: 14px; font-weight: 600">{{date3Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date3Day}}</span></button><button type="button" onClick="{{ pickDate4 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date4Bg}}; color: {{date4Fg}}"><span style="font-size: 14px; font-weight: 600">{{date4Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date4Day}}</span></button><button type="button" onClick="{{ pickDate5 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date5Bg}}; color: {{date5Fg}}"><span style="font-size: 14px; font-weight: 600">{{date5Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date5Day}}</span></button></div>
+<span style="font-size: 15px; color: #33414A">{{sailDays}}. Departure time: [TIME]. <a href="#top" style="text-underline-offset: 4px">See more dates</a></span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 3</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">How many guests?</h2></div>
+<div style="display: flex; align-items: center; gap: 18px">
+<button type="button" aria-label="Remove a guest" onClick="{{ dec }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">−</button>
+<span style="min-width: 40px; text-align: center; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 44px; line-height: 1">{{guests}}</span>
+<button type="button" aria-label="Add a guest" onClick="{{ inc }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">+</button>
+<span style="font-size: 15px; color: #33414A">[CHILD FARE OR AGE POLICY, IF ANY]</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 4</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Your details</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 22px"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Full name<input type="text" name="name" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Mobile phone<input type="tel" name="phone" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Email, for your confirmation<input type="email" name="email" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Anything we should know? Accessibility needs, a birthday, an anniversary
+<textarea name="notes" rows="2" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box; resize: vertical"></textarea>
+</label>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 5</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Payment</h2></div>
+<div style="border: 1px dashed #111C28; background: #FFFFFF; padding: 40px 28px; text-align: center; color: #33414A">Secure card payment form from the booking system appears here.</div>
+</div>
+
+</div>
+
+<aside aria-label="Your ticket" style="flex: 2 1 340px; min-width: 0; max-width: 440px; background: #FFFFFF; border: 1px solid #111C28; overflow: hidden; display: flex; flex-direction: column; box-shadow: 10px 10px 0 #111C28">
+<div style="padding: 32px 34px 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #4A5763">
+<span>Old Florida Riverboat Co.</span><span>Admit {{guests}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 44px; line-height: 1.02">{{cruiseName}}</span>
+<span style="color: #33414A">{{cruiseDetail}}</span>
+</div>
+<dl style="margin: 0; border-bottom: 1px solid #111C28">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #111C28"><dt style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px">Sailing</dt><dd style="margin: 0; text-align: right">{{dateLabel}}, [TIME]</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #111C28"><dt style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px">Guests</dt><dd style="margin: 0; text-align: right">{{fareLine}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #111C28"><dt style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px">Taxes and fees</dt><dd style="margin: 0; text-align: right">[TAXES AND FEES]</dd></div>
+</dl>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Promo code
+<input type="text" name="promo" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box">
+</label>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px">Total</span>
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 56px; line-height: 1">{{total}}</span>
+</div>
+</div>
+<div style="position: relative; height: 0; border-top: 1px dashed #111C28">
+<span aria-hidden="true" style="position: absolute; top: -15px; left: -16px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #F7F5F0; border: 1px solid #111C28"></span>
+<span aria-hidden="true" style="position: absolute; top: -15px; right: -16px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #F7F5F0; border: 1px solid #111C28"></span>
+</div>
+<div style="padding: 28px 34px 32px; display: flex; flex-direction: column; gap: 14px">
+<button type="button" style="font: inherit; font-size: 17px; font-weight: 600; background: #B5301C; color: #FFFFFF; border: 0; padding: 19px 20px; cursor: pointer">Pay and reserve</button>
+<span style="font-size: 14px; color: #4A5763">[CANCELLATION AND WEATHER POLICY, TWO LINES]</span>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- Closing and footer -->
+<footer style="background: #111C28; color: #F7F5F0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(54px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.025em">See you at <em style="font-style: italic; color: #F0836B">the dock.</em></h2>
+<a href="/v2/book/" style="margin-bottom: 14px; text-decoration: none; background: #F0836B; color: #111C28; font-size: 17px; font-weight: 600; padding: 19px 34px">Book a Sunset Cruise</a>
+</div>
+<div style="border-top: 1px solid rgba(247,245,240,0.28); padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 40px 32px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase">Old Florida</span>
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 1">Riverboat Co.</span>
+<span style="margin-top: 10px; font-size: 15px; color: #C5CFD8">Authentic paddleboat cruises on East Lake Tohopekaliga.</span>
+<div style="margin-top: 20px; align-self: stretch; max-width: 420px; display: flex; flex-direction: column; gap: 10px">
+<!-- Elfsight Google Reviews | OFRC Google Reviews -->
+<div class="elfsight-app-ec1367a6-28bb-44f3-846d-55f408300420" data-elfsight-app-lazy></div>
+<a href="https://maps.google.com/maps?cid=16567182959034955374" style="font-size: 14px; color: #C5CFD8; text-underline-offset: 4px">Read our Google reviews</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px; color: #F0836B; margin-bottom: 6px">Sailings</span>
+<a href="/v2/sunset-cruise/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Sunset Cruise</a>
+<a href="/v2/day-cruise/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Day Cruise</a>
+<a href="/v2/themed-cruises/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Themed &amp; Holiday Cruises</a>
+<a href="/v2/book/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Book a Cruise</a>
+<a href="/v2/gift-certificates/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Gift Certificates</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px; color: #F0836B; margin-bottom: 6px">Private</span>
+<a href="/private-charters/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Private Charters</a>
+<a href="/weddings/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Weddings</a>
+<a href="/group-outings/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Corporate &amp; Group Outings</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px; color: #F0836B; margin-bottom: 6px">Visit</span>
+<a href="/plan-your-visit/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Plan Your Visit</a>
+<a href="/our-story/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Our Story</a>
+<a href="/contact/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Contact Us</a>
+<a href="/stories/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Stories from the Lake</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px">
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px; color: #F0836B; margin-bottom: 6px">Find us</span>
+<span style="padding: 7px 0">1402 Lakeshore Blvd, St. Cloud, FL 34769</span>
+<a href="tel:+14074951075" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">407-495-1075</a>
+<a href="mailto:Captain@oldfloridariverboatcompany.com" style="text-decoration: none; color: #F7F5F0; padding: 7px 0; overflow-wrap: anywhere">Captain@oldfloridariverboatcompany.com</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: #C5CFD8">
+<span>© 2026 Old Florida Riverboat Company</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 24px"><a href="/cancellation-policy/" style="color: #C5CFD8; text-underline-offset: 4px">Cancellation and weather policy</a><a href="/privacy/" style="color: #C5CFD8; text-underline-offset: 4px">Privacy Policy</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+
+<script type="text/x-logic">
+class Component extends DCLogic {
+renderVals() {
+function nextSailings(days) {
+var out = [];
+var d = new Date();
+var dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var guard = 0;
+while (out.length < 6 && guard < 45) {
+if (days.indexOf(d.getDay()) !== -1) { out.push({ dow: dows[d.getDay()], day: months[d.getMonth()] + ' ' + d.getDate() }); }
+d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+guard += 1;
+}
+return out;
+}
+var s = this.state || {};
+var cruise = s.cruise || 'sunset';
+var guests = s.guests || 2;
+var dateIdx = s.dateIdx || 0;
+var self = this;
+var sunset = cruise === 'sunset';
+var fare = sunset ? 45 : 35;
+var dates = nextSailings(sunset ? [5, 6, 0] : [6, 0]);
+var chosen = dates[dateIdx] || { dow: '', day: '' };
+var v = {
+guests: guests,
+cruiseName: sunset ? 'Sunset Cruise' : 'Day Cruise',
+cruiseDetail: sunset ? '90 minutes, boarding at St. Cloud Lakefront Park' : '60 minutes, boarding at St. Cloud Lakefront Park',
+sailDays: sunset ? 'Sunset cruises sail Friday to Sunday' : 'Day cruises sail Saturday and Sunday',
+dateLabel: chosen.dow + ', ' + chosen.day,
+fareLine: guests + ' x $' + fare,
+total: '$' + (fare * guests),
+SunsetBg: sunset ? '#111C28' : '#FFFFFF',
+SunsetFg: sunset ? '#F7F5F0' : '#111C28',
+DayBg: sunset ? '#FFFFFF' : '#111C28',
+DayFg: sunset ? '#111C28' : '#F7F5F0',
+pickSunset: function () { self.setState({ cruise: 'sunset', dateIdx: 0 }); },
+pickDay: function () { self.setState({ cruise: 'day', dateIdx: 0 }); },
+inc: function () { self.setState({ guests: Math.min(10, guests + 1) }); },
+dec: function () { self.setState({ guests: Math.max(1, guests - 1) }); }
+};
+[0, 1, 2, 3, 4, 5].forEach(function (n) {
+var d = dates[n] || { dow: '', day: '' };
+v['date' + n + 'Dow'] = d.dow;
+v['date' + n + 'Day'] = d.day;
+v['date' + n + 'Bg'] = n === dateIdx ? '#111C28' : '#FFFFFF';
+v['date' + n + 'Fg'] = n === dateIdx ? '#F7F5F0' : '#111C28';
+v['pickDate' + n] = function () { self.setState({ dateIdx: n }); };
+});
+return v;
+}
+}
+</script>
