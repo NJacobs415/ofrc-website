@@ -27,7 +27,7 @@ route: /v2/book/
 </div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 21px; color: #C5CFD8">Boarding at St. Cloud Lakefront Park</span>
-<h1 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(46px, 6.4vw, 96px); line-height: 0.95; letter-spacing: -0.025em">Reserve your <em style="font-style: italic; color: #F6C56F">seats.</em></h1>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.06; letter-spacing: -0.012em">Reserve your <em style="font-style: italic; color: #F6C56F">seats.</em></h1>
 </div>
 <div aria-hidden="true"><div style="height: 12px; background: #1A2740"></div><div style="height: 10px; background: #2C3157"></div><div style="height: 8px; background: #54375C"></div><div style="height: 7px; background: #8A3B4C"></div><div style="height: 6px; background: #C24A2C"></div><div style="height: 5px; background: #EC8F45"></div></div>
 </section>
@@ -37,7 +37,7 @@ route: /v2/book/
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
 
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 1</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Choose your cruise</h2></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 1</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Choose your cruise</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Friday to Sunday · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$45 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
 <button type="button" onClick="{{ pickDay }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{DayBg}}; color: {{DayFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Day Cruise</span><span style="font-size: 15px">60 minutes · Saturday and Sunday · family-friendly</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$35 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
@@ -46,23 +46,23 @@ route: /v2/book/
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 2</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Choose your date</h2></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 2</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Choose your date</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ pickDate0 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date0Bg}}; color: {{date0Fg}}"><span style="font-size: 14px; font-weight: 600">{{date0Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date0Day}}</span></button><button type="button" onClick="{{ pickDate1 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date1Bg}}; color: {{date1Fg}}"><span style="font-size: 14px; font-weight: 600">{{date1Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date1Day}}</span></button><button type="button" onClick="{{ pickDate2 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date2Bg}}; color: {{date2Fg}}"><span style="font-size: 14px; font-weight: 600">{{date2Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date2Day}}</span></button><button type="button" onClick="{{ pickDate3 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date3Bg}}; color: {{date3Fg}}"><span style="font-size: 14px; font-weight: 600">{{date3Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date3Day}}</span></button><button type="button" onClick="{{ pickDate4 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date4Bg}}; color: {{date4Fg}}"><span style="font-size: 14px; font-weight: 600">{{date4Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date4Day}}</span></button><button type="button" onClick="{{ pickDate5 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date5Bg}}; color: {{date5Fg}}"><span style="font-size: 14px; font-weight: 600">{{date5Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date5Day}}</span></button></div>
 <span style="font-size: 15px; color: #33414A">{{sailDays}}. Departure time: [TIME]. <a href="#top" style="text-underline-offset: 4px">See more dates</a></span>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 3</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">How many guests?</h2></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 3</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">How many guests?</h2></div>
 <div style="display: flex; align-items: center; gap: 18px">
 <button type="button" aria-label="Remove a guest" onClick="{{ dec }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">−</button>
-<span style="min-width: 40px; text-align: center; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 44px; line-height: 1">{{guests}}</span>
+<span style="min-width: 40px; text-align: center; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 36px; line-height: 1">{{guests}}</span>
 <button type="button" aria-label="Add a guest" onClick="{{ inc }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">+</button>
 <span style="font-size: 15px; color: #33414A">[CHILD FARE OR AGE POLICY, IF ANY]</span>
 </div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 4</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Your details</h2></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 4</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Your details</h2></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 22px"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Full name<input type="text" name="name" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Mobile phone<input type="tel" name="phone" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label></div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Email, for your confirmation<input type="email" name="email" style="font: inherit; font-weight: 400; font-size: 17px; color: #111C28; background: #FFFFFF; border: 0; border-bottom: 1px solid #111C28; padding: 10px 0; min-height: 46px; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Anything we should know? Accessibility needs, a birthday, an anniversary
@@ -71,7 +71,7 @@ route: /v2/book/
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 5</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Payment</h2></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 5</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Payment</h2></div>
 <div style="border: 1px dashed #111C28; background: #FFFFFF; padding: 40px 28px; text-align: center; color: #33414A">Secure card payment form from the booking system appears here.</div>
 </div>
 
@@ -83,7 +83,7 @@ route: /v2/book/
 <span>Old Florida Riverboat Co.</span><span>Admit {{guests}}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 44px; line-height: 1.02">{{cruiseName}}</span>
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 36px; line-height: 1.02">{{cruiseName}}</span>
 <span style="color: #33414A">{{cruiseDetail}}</span>
 </div>
 <dl style="margin: 0; border-bottom: 1px solid #111C28">
@@ -96,7 +96,7 @@ route: /v2/book/
 </label>
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
 <span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px">Total</span>
-<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 56px; line-height: 1">{{total}}</span>
+<span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 46px; line-height: 1">{{total}}</span>
 </div>
 </div>
 <div style="position: relative; height: 0; border-top: 1px dashed #111C28">
@@ -115,7 +115,7 @@ route: /v2/book/
 <footer style="background: #111C28; color: #F7F5F0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
-<h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(54px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.025em">See you at <em style="font-style: italic; color: #F0836B">the dock.</em></h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: clamp(38px, 5vw, 70px); line-height: 1.04; letter-spacing: -0.012em">See you at <em style="font-style: italic; color: #F0836B">the dock.</em></h2>
 <a href="/v2/book/" style="margin-bottom: 14px; text-decoration: none; background: #F0836B; color: #111C28; font-size: 17px; font-weight: 600; padding: 19px 34px">Book a Sunset Cruise</a>
 </div>
 <div style="border-top: 1px solid rgba(247,245,240,0.28); padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 40px 32px">
