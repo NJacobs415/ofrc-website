@@ -101,10 +101,11 @@ ${brand(`${v2}/`)}
   return `${ledger}
 <header class="site-header" id="site-header"><div class="site-header__in">
 ${brand(home ? '#top' : `${v2}/`)}
-<nav class="site-nav" aria-label="Main">${nav}</nav>
+<nav class="site-nav" id="site-nav" aria-label="Main">${nav}<a class="site-nav__phone" href="${PHONE.href}">Call ${PHONE.label}</a></nav>
 <a class="site-cta" href="${home ? '#sailings' : `${v2}/book/`}">Book a Cruise</a>
+<button type="button" class="site-menu" id="site-menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 </div></header>
-<script>(function(){var h=document.getElementById('site-header');function f(){h.classList.toggle('is-scrolled',window.scrollY>340)}window.addEventListener('scroll',f,{passive:true});f()})();</script>`;
+<script>(function(){var h=document.getElementById('site-header');function f(){h.classList.toggle('is-scrolled',window.scrollY>340)}window.addEventListener('scroll',f,{passive:true});f();var b=document.getElementById('site-menu'),n=document.getElementById('site-nav');function set(o){h.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){set(!h.classList.contains('is-open'))});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>`;
 }
 
 /* ---------- layout ---------- */
