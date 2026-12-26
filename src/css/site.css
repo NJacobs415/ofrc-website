@@ -73,3 +73,5 @@ summary{list-style:none;display:flex;align-items:baseline;justify-content:space-
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:0 0 auto;font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:26px;line-height:1;color:#B5301C}
 details[open]>summary::after{content:"\2212"}
+
+@media (min-width: 960px){.story-eras>div+div{border-left:1px solid rgba(17,28,40,.2);padding-left:40px !important;margin-left:-8px}}
