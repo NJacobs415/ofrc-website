@@ -67,3 +67,9 @@ a{color:#B5301C}a:hover{color:#7E1F11}
 .occ-row::after{content:"\2192";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.55em;opacity:0;transition:opacity .15s}
 .occ-row:hover::after,.occ-row[style*="font-style: italic"]::after{opacity:.75}
 @media (prefers-reduced-motion: reduce){.occ-row,.occ-row::after{transition:none}}
+
+/* ---------- FAQ toggles: a plus/minus on the right instead of the browser's triangle ---------- */
+summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:0 0 auto;font-family:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:26px;line-height:1;color:#B5301C}
+details[open]>summary::after{content:"\2212"}
