@@ -75,3 +75,5 @@ summary::after{content:"+";flex:0 0 auto;font-family:'Hanken Grotesk','Helvetica
 details[open]>summary::after{content:"\2212"}
 
 @media (min-width: 960px){.story-eras>div+div{border-left:1px solid rgba(17,28,40,.2);padding-left:40px !important;margin-left:-8px}}
+
+@media (min-width: 1000px){.sticky-ticket{position:sticky;top:104px}}

@@ -82,7 +82,7 @@ const PHONE = { label: '407-495-1075', href: 'tel:+14074951075' };
 function siteHeader(page) {
   const v2 = page.file.includes(`${path.sep}v2${path.sep}`) ? '/v2' : '';
   const ledger = `<div class="site-ledger"><div class="site-ledger__in">
-<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Sunset cruises &middot; $45 per guest</span></div>
+<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Day and sunset cruises from $35</span></div>
 <a href="${PHONE.href}">${PHONE.label}</a>
 </div></div>`;
   const brand = (href) => `<a class="site-brand" href="${href}"><span class="site-brand__top">Old Florida</span><span class="site-brand__name">Riverboat Co.</span></a>`;
