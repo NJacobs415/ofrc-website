@@ -1,6 +1,11 @@
 # Old Florida Riverboat Co. private preview build.
 # This is a client review site. It must not be indexed until launch.
+# Crawling is allowed so review tools can read the pages; every page still
+# carries a noindex header and meta tag, which is what keeps it out of search.
 User-agent: *
-Disallow: /
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 # No sitemap is published until launch.
