@@ -25,7 +25,7 @@ description: Reserve seats on a sunset or afternoon cruise aboard The Lillie, sa
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 1</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Choose your cruise</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Friday and Saturday · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$29.99 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
+<button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Saturday evening · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$29.99 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
 <button type="button" onClick="{{ pickDay }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{DayBg}}; color: {{DayFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Afternoon Cruise</span><span style="font-size: 15px">90 minutes · select afternoons · family-friendly</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$19.99 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
 </div>
 <span style="font-size: 15px; color: #33414A">Planning something private? <a href="/private-charters/" style="text-underline-offset: 4px">Charters</a>, <a href="/weddings/" style="text-underline-offset: 4px">weddings</a> and <a href="/group-outings/" style="text-underline-offset: 4px">group outings</a> are arranged by inquiry.</span>
@@ -43,7 +43,7 @@ description: Reserve seats on a sunset or afternoon cruise aboard The Lillie, sa
 <button type="button" aria-label="Remove a guest" onClick="{{ dec }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">−</button>
 <span style="min-width: 40px; text-align: center; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 36px; line-height: 1">{{guests}}</span>
 <button type="button" aria-label="Add a guest" onClick="{{ inc }}" style="font: inherit; font-size: 24px; line-height: 1; width: 52px; height: 52px; background: #FFFFFF; color: #111C28; border: 1px solid #111C28; cursor: pointer">+</button>
-<span style="font-size: 15px; color: #33414A">[CHILD FARE OR AGE POLICY, IF ANY]</span>
+<span style="font-size: 15px; color: #33414A">On the Sunset Cruise, children 3 to 12, seniors and veterans are $31.99, and children 2 and under sail free.</span>
 </div>
 </div>
 
@@ -91,7 +91,7 @@ description: Reserve seats on a sunset or afternoon cruise aboard The Lillie, sa
 </div>
 <div style="padding: 28px 34px 32px; display: flex; flex-direction: column; gap: 14px">
 <button type="button" style="font: inherit; font-size: 17px; font-weight: 600; background: #B5301C; color: #FFFFFF; border: 0; padding: 19px 20px; cursor: pointer">Pay and reserve</button>
-<span style="font-size: 14px; color: #4A5763">[CANCELLATION AND WEATHER POLICY, TWO LINES]</span>
+<span style="font-size: 14px; color: #4A5763">Cancel at least 48 hours ahead for a full refund; inside 48 hours we move you to another sailing. If the Captain cancels for weather, you choose a refund or a reschedule.</span>
 </div>
 </aside>
 </div>
@@ -177,14 +177,14 @@ var guests = s.guests || 2;
 var dateIdx = s.dateIdx || 0;
 var self = this;
 var sunset = cruise === 'sunset';
-var fare = sunset ? 29.99 : 19.99;
-var dates = nextSailings(sunset ? [5, 6] : [6, 0]);
+var fare = sunset ? 34.99 : 19.99;
+var dates = nextSailings(sunset ? [6] : [6, 0]);
 var chosen = dates[dateIdx] || { dow: '', day: '' };
 var v = {
 guests: guests,
 cruiseName: sunset ? 'Sunset Cruise' : 'Afternoon Cruise',
 cruiseDetail: sunset ? '90 minutes, boarding at St. Cloud Lakefront Park' : '90 minutes, boarding at St. Cloud Lakefront Park',
-sailDays: sunset ? 'Sunset cruises sail Friday and Saturday' : 'Afternoon cruises sail on select afternoons',
+sailDays: sunset ? 'The Sunset Cruise sails Saturday evening, and Fridays sail after dark' : 'Afternoon cruises sail on select afternoons',
 dateLabel: chosen.dow + ', ' + chosen.day,
 fareLine: guests + ' x $' + fare,
 total: '$' + (fare * guests).toFixed(2),

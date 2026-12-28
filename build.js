@@ -24,7 +24,7 @@ const SCHEMA = JSON.stringify({
   image: `${SITE_URL}/assets/hero-sunset-wide.jpg`,
   telephone: '+1-407-495-1075',
   email: 'Captain@oldfloridariverboatcompany.com',
-  priceRange: '$19.99 to $34.99 per guest; private charters from $800',
+  priceRange: '$19.99 to $34.99 per guest',
   address: { '@type': 'PostalAddress', streetAddress: '1402 Lakeshore Blvd', addressLocality: 'St. Cloud', addressRegion: 'FL', postalCode: '34769', addressCountry: 'US' },
   areaServed: ['St. Cloud', 'Kissimmee', 'Orlando', 'Lake Nona', 'Osceola County'].map((name) => ({ '@type': 'Place', name })),
   openingHoursSpecification: [
@@ -32,7 +32,8 @@ const SCHEMA = JSON.stringify({
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '16:00' },
   ],
   makesOffer: [
-    { '@type': 'Offer', name: 'Sunset Cruise', price: '29.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
+    { '@type': 'Offer', name: 'Sunset Cruise', price: '34.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
+    { '@type': 'Offer', name: 'Friday Evening Cruise', price: '29.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
     { '@type': 'Offer', name: 'Afternoon Cruise', price: '19.99', priceCurrency: 'USD', url: `${SITE_URL}/day-cruise/` },
     { '@type': 'Offer', name: 'Private Charter', url: `${SITE_URL}/private-charters/` },
   ],
