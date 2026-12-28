@@ -24,7 +24,7 @@ const SCHEMA = JSON.stringify({
   image: `${SITE_URL}/assets/hero-sunset-wide.jpg`,
   telephone: '+1-407-495-1075',
   email: 'Captain@oldfloridariverboatcompany.com',
-  priceRange: '$35 to $45 per guest; private charters from $800',
+  priceRange: '$19.99 to $34.99 per guest; private charters from $800',
   address: { '@type': 'PostalAddress', streetAddress: '1402 Lakeshore Blvd', addressLocality: 'St. Cloud', addressRegion: 'FL', postalCode: '34769', addressCountry: 'US' },
   areaServed: ['St. Cloud', 'Kissimmee', 'Orlando', 'Lake Nona', 'Osceola County'].map((name) => ({ '@type': 'Place', name })),
   openingHoursSpecification: [
@@ -32,8 +32,8 @@ const SCHEMA = JSON.stringify({
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '16:00' },
   ],
   makesOffer: [
-    { '@type': 'Offer', name: 'Sunset Cruise', price: '45', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
-    { '@type': 'Offer', name: 'Day Cruise', price: '35', priceCurrency: 'USD', url: `${SITE_URL}/day-cruise/` },
+    { '@type': 'Offer', name: 'Sunset Cruise', price: '29.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
+    { '@type': 'Offer', name: 'Afternoon Cruise', price: '19.99', priceCurrency: 'USD', url: `${SITE_URL}/day-cruise/` },
     { '@type': 'Offer', name: 'Private Charter', url: `${SITE_URL}/private-charters/` },
   ],
 });
@@ -108,7 +108,7 @@ const PHONE = { label: '407-495-1075', href: 'tel:+14074951075' };
 function siteHeader(page) {
   const v2 = page.file.includes(`${path.sep}v2${path.sep}`) ? '/v2' : '';
   const ledger = `<div class="site-ledger"><div class="site-ledger__in">
-<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Day and sunset cruises from $35</span></div>
+<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Cruises from $19.99</span></div>
 <a href="${PHONE.href}">${PHONE.label}</a>
 </div></div>`;
   const brand = (href) => `<a class="site-brand" href="${href}"><span class="site-brand__top">Old Florida</span><span class="site-brand__name">Riverboat Co.</span></a>`;
@@ -122,7 +122,7 @@ ${brand(`${v2}/`)}
   const home = page.nav === 'home';
   const links = home
     ? [['#sailings', 'Sailings'], ['#lillie', 'The Lillie'], ['#charters', 'Charters &amp; Weddings'], ['#crew', 'Our Family'], ['#visit', 'Plan Your Visit']]
-    : [[`${v2}/sunset-cruise/`, 'Sunset'], [`${v2}/day-cruise/`, 'Day'], ['/private-charters/', 'Charters'], ['/weddings/', 'Weddings'], ['/our-story/', 'Our Story'], ['/plan-your-visit/', 'Visit'], ['/contact/', 'Contact']];
+    : [[`${v2}/sunset-cruise/`, 'Sunset'], [`${v2}/day-cruise/`, 'Afternoon'], ['/private-charters/', 'Charters'], ['/weddings/', 'Weddings'], ['/our-story/', 'Our Story'], ['/plan-your-visit/', 'Visit'], ['/contact/', 'Contact']];
   const nav = links.map(([href, label]) => `<a href="${href}"${href === page.route ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `${ledger}
 <header class="site-header" id="site-header"><div class="site-header__in">

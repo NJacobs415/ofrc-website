@@ -2,7 +2,7 @@
 title: Book a Cruise, Old Florida Riverboat Co.
 route: /v2/book/
 nav: compact
-description: Reserve seats on a sunset or day cruise aboard The Lillie, sailing from St. Cloud Lakefront Park on East Lake Toho.
+description: Reserve seats on a sunset or afternoon cruise aboard The Lillie, sailing from St. Cloud Lakefront Park on East Lake Toho.
 -->
 <div style="background: #F7F5F0; color: #111C28; font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6">
 
@@ -25,8 +25,8 @@ description: Reserve seats on a sunset or day cruise aboard The Lillie, sailing 
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 1</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Choose your cruise</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Friday to Sunday · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$45 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
-<button type="button" onClick="{{ pickDay }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{DayBg}}; color: {{DayFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Day Cruise</span><span style="font-size: 15px">60 minutes · Saturday and Sunday · family-friendly</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$35 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
+<button type="button" onClick="{{ pickSunset }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{SunsetBg}}; color: {{SunsetFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Sunset Cruise</span><span style="font-size: 15px">90 minutes · Friday and Saturday · live acoustic music</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$29.99 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
+<button type="button" onClick="{{ pickDay }}" style="flex: 1 1 260px; min-width: 0; font: inherit; text-align: left; padding: 24px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; gap: 6px; background: {{DayBg}}; color: {{DayFg}}"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 32px; line-height: 1.05">Afternoon Cruise</span><span style="font-size: 15px">90 minutes · select afternoons · family-friendly</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 26px; line-height: 1.2">$19.99 <span style="font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 14px">per guest</span></span></button>
 </div>
 <span style="font-size: 15px; color: #33414A">Planning something private? <a href="/private-charters/" style="text-underline-offset: 4px">Charters</a>, <a href="/weddings/" style="text-underline-offset: 4px">weddings</a> and <a href="/group-outings/" style="text-underline-offset: 4px">group outings</a> are arranged by inquiry.</span>
 </div>
@@ -34,7 +34,7 @@ description: Reserve seats on a sunset or day cruise aboard The Lillie, sailing 
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 20px; color: #B5301C">No. 2</span><h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1">Choose your date</h2></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ pickDate0 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date0Bg}}; color: {{date0Fg}}"><span style="font-size: 14px; font-weight: 600">{{date0Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date0Day}}</span></button><button type="button" onClick="{{ pickDate1 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date1Bg}}; color: {{date1Fg}}"><span style="font-size: 14px; font-weight: 600">{{date1Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date1Day}}</span></button><button type="button" onClick="{{ pickDate2 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date2Bg}}; color: {{date2Fg}}"><span style="font-size: 14px; font-weight: 600">{{date2Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date2Day}}</span></button><button type="button" onClick="{{ pickDate3 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date3Bg}}; color: {{date3Fg}}"><span style="font-size: 14px; font-weight: 600">{{date3Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date3Day}}</span></button><button type="button" onClick="{{ pickDate4 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date4Bg}}; color: {{date4Fg}}"><span style="font-size: 14px; font-weight: 600">{{date4Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date4Day}}</span></button><button type="button" onClick="{{ pickDate5 }}" style="flex: 1 1 120px; min-width: 0; font: inherit; min-height: 72px; padding: 10px 8px; border: 1px solid #111C28; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{date5Bg}}; color: {{date5Fg}}"><span style="font-size: 14px; font-weight: 600">{{date5Dow}}</span><span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-size: 24px; line-height: 1.1">{{date5Day}}</span></button></div>
-<span style="font-size: 15px; color: #33414A">{{sailDays}}. Departure time: [TIME]. <a href="#top" style="text-underline-offset: 4px">See more dates</a></span>
+<span style="font-size: 15px; color: #33414A">{{sailDays}}. Departure times vary by date and are shown when you reserve.. <a href="#top" style="text-underline-offset: 4px">See more dates</a></span>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 22px">
@@ -118,7 +118,7 @@ description: Reserve seats on a sunset or day cruise aboard The Lillie, sailing 
 <div style="display: flex; flex-direction: column; gap: 2px; font-size: 16px">
 <span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 19px; color: #F6C56F; margin-bottom: 6px">Sailings</span>
 <a href="/v2/sunset-cruise/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Sunset Cruise</a>
-<a href="/v2/day-cruise/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Day Cruise</a>
+<a href="/v2/day-cruise/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Afternoon Cruise</a>
 <a href="/v2/themed-cruises/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Themed &amp; Holiday Cruises</a>
 <a href="/v2/book/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Book a Cruise</a>
 <a href="/v2/gift-certificates/" style="text-decoration: none; color: #F7F5F0; padding: 7px 0">Gift Certificates</a>
@@ -177,17 +177,17 @@ var guests = s.guests || 2;
 var dateIdx = s.dateIdx || 0;
 var self = this;
 var sunset = cruise === 'sunset';
-var fare = sunset ? 45 : 35;
-var dates = nextSailings(sunset ? [5, 6, 0] : [6, 0]);
+var fare = sunset ? 29.99 : 19.99;
+var dates = nextSailings(sunset ? [5, 6] : [6, 0]);
 var chosen = dates[dateIdx] || { dow: '', day: '' };
 var v = {
 guests: guests,
-cruiseName: sunset ? 'Sunset Cruise' : 'Day Cruise',
-cruiseDetail: sunset ? '90 minutes, boarding at St. Cloud Lakefront Park' : '60 minutes, boarding at St. Cloud Lakefront Park',
-sailDays: sunset ? 'Sunset cruises sail Friday to Sunday' : 'Day cruises sail Saturday and Sunday',
+cruiseName: sunset ? 'Sunset Cruise' : 'Afternoon Cruise',
+cruiseDetail: sunset ? '90 minutes, boarding at St. Cloud Lakefront Park' : '90 minutes, boarding at St. Cloud Lakefront Park',
+sailDays: sunset ? 'Sunset cruises sail Friday and Saturday' : 'Afternoon cruises sail on select afternoons',
 dateLabel: chosen.dow + ', ' + chosen.day,
 fareLine: guests + ' x $' + fare,
-total: '$' + (fare * guests),
+total: '$' + (fare * guests).toFixed(2),
 SunsetBg: sunset ? '#111C28' : '#FFFFFF',
 SunsetFg: sunset ? '#F7F5F0' : '#111C28',
 DayBg: sunset ? '#FFFFFF' : '#111C28',
