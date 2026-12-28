@@ -11,6 +11,9 @@ import path from 'node:path';
 const OUT = '_site';
 /* PREVIEW keeps the whole site out of search engines. Set PREVIEW=false only for the public launch. */
 const PREVIEW = process.env.PREVIEW !== 'false';
+/* Used for absolute social-sharing URLs. Set SITE_URL to the real domain at launch. */
+const SITE_URL = (process.env.SITE_URL || 'https://ofrc-website.pages.dev').replace(/\/$/, '');
+const DEFAULT_DESCRIPTION = 'Authentic paddleboat cruises aboard The Lillie on East Lake Tohopekaliga in St. Cloud, Florida, with the family-owned Old Florida Riverboat Co.';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap';
 const css = fs.readFileSync('src/css/site.css', 'utf8');
@@ -120,6 +123,15 @@ function layout(page, bodyHtml) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description || DEFAULT_DESCRIPTION)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Old Florida Riverboat Co.">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description || DEFAULT_DESCRIPTION)}">
+<meta property="og:url" content="${SITE_URL}${esc(page.route)}">
+<meta property="og:image" content="${SITE_URL}/assets/hero-sunset-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${esc(FONTS)}">

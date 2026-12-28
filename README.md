@@ -7,7 +7,7 @@ The build has one dependency: **Node 18 or newer**. There is no `package.json`,
 no `node_modules`, and nothing to install.
 
 > **This build is a private preview.** Every page carries `noindex, nofollow`,
-> `robots.txt` disallows everything, and the deployed site sends an `X-Robots-Tag`
+> `robots.txt` allows crawling so review tools can read it, and the deployed site sends an `X-Robots-Tag`
 > header. Do not remove any of this until the Weavers approve a public launch.
 
 ---

@@ -2,6 +2,7 @@
 title: Old Florida Riverboat Co. | Paddleboat cruises on East Lake Toho
 route: /v2/
 nav: home
+description: Sunset cruises, day cruises, private charters and weddings aboard The Lillie, a 75-foot sternwheel paddleboat on East Lake Toho in St. Cloud, Florida.
 -->
 <div style="background: #F7F5F0; color: #111C28; font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6">
 
@@ -22,7 +23,7 @@ nav: home
 </div>
 <div style="position: relative">
 <video src="/assets/lillie-hero-loop-1080.mp4" poster="/assets/hero-sunset-wide.jpg" autoplay muted loop playsinline preload="auto" aria-label="The Lillie crossing East Lake Toho at sunset, then seen from above with her red paddlewheel turning" style="display: block; width: 100%; height: clamp(280px, 54vw, 800px); object-fit: cover; object-position: 50% 50%; background: #111C28"></video>
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 20%; display: flex; flex-direction: column"><div style="flex: 20 1 0; background: #111C28"></div><div style="flex: 30 1 0; background: rgba(26,39,64,0.95)"></div><div style="flex: 40 1 0; background: rgba(44,49,87,0.86)"></div><div style="flex: 48 1 0; background: rgba(84,55,92,0.7)"></div><div style="flex: 48 1 0; background: rgba(138,59,76,0.52)"></div><div style="flex: 40 1 0; background: rgba(194,74,44,0.36)"></div><div style="flex: 32 1 0; background: rgba(236,143,69,0.2)"></div></div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, #111C28 0%, rgba(17,28,40,0.78) 38%, rgba(17,28,40,0) 100%)"></div>
 <span style="position: absolute; right: 32px; bottom: 22px; max-width: 70%; text-align: right; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 18px; color: #F7F5F0; text-shadow: 0 1px 8px rgba(10,19,34,0.9)">The Lillie on East Lake Toho at sunset.</span>
 </div>
 </section>
@@ -171,7 +172,7 @@ nav: home
 <span style="font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-style: italic; font-size: 22px">Private charters from $800, up to 49 guests</span>
 </div>
 </div>
-<img src="/assets/lillie-lakefront-sunset.jpg" alt="The Lillie at the lakefront at sunset with guests gathered on her upper deck" style="flex: 4 1 360px; min-width: 0; width: 100%; height: 660px; object-fit: cover; object-position: 62% 55%">
+<div style="flex: 4 1 360px; min-width: 0"><img src="/assets/wedding-ceremony.jpg" alt="A couple exchanging vows beneath a floral arch on the covered upper deck of The Lillie" loading="lazy" style="display: {{occImg0}}; width: 100%; height: 660px; object-fit: cover; object-position: 50% 50%"><img src="/assets/musicians-duo.jpg" alt="Two musicians playing under the red canopy on the upper deck of The Lillie" loading="lazy" style="display: {{occImg1}}; width: 100%; height: 660px; object-fit: cover; object-position: 50% 35%; filter: saturate(0.84) sepia(0.08) contrast(1.03)"><img src="/assets/lake-view.jpg" alt="Tables and chairs on the upper deck of The Lillie, looking out over East Lake Toho" loading="lazy" style="display: {{occImg2}}; width: 100%; height: 660px; object-fit: cover; object-position: 45% 50%"><img src="/assets/lillie-lakefront-sunset.jpg" alt="The Lillie at the lakefront at sunset with guests gathered on her upper deck" loading="lazy" style="display: {{occImg3}}; width: 100%; height: 660px; object-fit: cover; object-position: 62% 55%"><img src="/assets/lillie-night.jpg" alt="The Lillie lit up at night, her lights reflected across the lake" loading="lazy" style="display: {{occImg4}}; width: 100%; height: 660px; object-fit: cover; object-position: 50% 62%"></div>
 </div>
 </section>
 
@@ -287,7 +288,7 @@ nav: home
 </div>
 </dl>
 </div>
-<form style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #111C28; padding: 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<form style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #111C28; box-shadow: 10px 10px 0 #111C28; padding: 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', 'Times New Roman', serif; font-weight: 500; font-size: 30px; line-height: 1.08">Planning a charter or a wedding?</h3>
 <p style="margin: 0; color: #33414A">Tell us the occasion, the date and how many are coming. Ask for a call back and we will talk it through, then send an estimate.</p>
@@ -403,9 +404,9 @@ var sunset = cruise === 'sunset';
 var fare = sunset ? 45 : 35;
 var dates = nextSailings(sunset ? [5, 6, 0] : [6, 0]);
 var occs = [
-{ desc: 'Hold the ceremony on the water and the reception on board, with The Lillie reserved for your party. The cabin is climate controlled and every guest can come aboard, wheelchairs included.', photo: 'Photo, portrait crop: a wedding ceremony on deck', cta: 'Plan your wedding', href: '/weddings/' },
+{ desc: 'Hold the ceremony on the water and the reception on board, with The Lillie reserved for your party. The salon is climate controlled and every guest can come aboard, wheelchairs included.', photo: 'Photo, portrait crop: a wedding ceremony on deck', cta: 'Plan your wedding', href: '/weddings/' },
 { desc: 'A milestone year, a surprise, or simply a good excuse to get everyone on the water at once.', photo: 'Photo, portrait crop: a birthday group on the upper deck', cta: 'Inquire about a charter', href: '/private-charters/' },
-{ desc: 'Every generation in one place, with room to sit, wander and catch up. The cabin is climate controlled and the boat is wheelchair accessible.', photo: 'Photo, portrait crop: a family gathered at the rail', cta: 'Inquire about a charter', href: '/private-charters/' },
+{ desc: 'Every generation in one place, with room to sit, wander and catch up. The salon is climate controlled and The Lillie is wheelchair accessible.', photo: 'Photo, portrait crop: a family gathered at the rail', cta: 'Inquire about a charter', href: '/private-charters/' },
 { desc: 'Client evenings, team days and retreats, away from the office and off the phone.', photo: 'Photo, portrait crop: a company group on board', cta: 'Inquire about a charter', href: '/private-charters/' },
 { desc: 'Bring the party to the lake when the season calls for something people will remember.', photo: 'Photo, portrait crop: The Lillie dressed for the holidays', cta: 'Inquire about a charter', href: '/private-charters/' }
 ];
@@ -431,6 +432,7 @@ occPhoto: occs[occ].photo,
 occCta: occs[occ].cta,
 occHref: occs[occ].href
 };
+[0, 1, 2, 3, 4].forEach(function (n) { v['occImg' + n] = n === occ ? 'block' : 'none'; });
 [0, 1, 2].forEach(function (n) {
 var d = dates[n] || { dow: '', day: '' };
 v['date' + n + 'Dow'] = d.dow;

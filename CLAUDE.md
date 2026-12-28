@@ -8,7 +8,7 @@ Old Florida Riverboat Co. website, built and maintained by DoHo Digital. Read `R
 - The CRM is **BizMate**. Never name the underlying platform in anything client-facing.
 - Voice: warm, family-owned, story-rich. It should sound like the Weaver family.
 - Do not invent facts, prices, reviews or policies. Unknowns stay as `[BRACKETED]` questions.
-- The site stays a private preview (`noindex`, `robots.txt`, `X-Robots-Tag`) until told otherwise.
+- The site stays a private preview (`noindex` meta tag and `X-Robots-Tag` header) until told otherwise. `robots.txt` allows crawling so review tools can read the pages.
 
 ## Making a change
 

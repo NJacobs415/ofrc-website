@@ -33,6 +33,7 @@
     on('click', 'click');
     on('mouseover', 'mouseenter');
     on('input', 'change');
+    on('change', 'change');
     render();
   };
 })();
