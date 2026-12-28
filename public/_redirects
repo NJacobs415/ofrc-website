@@ -1,0 +1,11 @@
+# Old Wix addresses -> their new pages. Keeps the search rankings the old site earned.
+/book-online /book/ 301
+/team /our-story/ 301
+/privacy-policy /privacy/ 301
+/blog /stories/ 301
+/blog/* /stories/ 301
+/post/exciting-riverboat-adventures-things-to-do-near-kissimmee /things-to-do-near-kissimmee/ 301
+/post/the-ultimate-guide-to-st-cloud-riverboat-cruises-experience-authentic-1880s-paddleboat-adventures /boat-tours-near-orlando/ 301
+/post/corporate-retreat-ideas-team-building-on-a-central-florida-riverboat /group-outings/ 301
+/post/slow-travel-florida-embrace-riverboats-over-crowded-cruises /stories/ 301
+/post/* /stories/ 301

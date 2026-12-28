@@ -14,6 +14,29 @@ const PREVIEW = process.env.PREVIEW !== 'false';
 /* Used for absolute social-sharing URLs. Set SITE_URL to the real domain at launch. */
 const SITE_URL = (process.env.SITE_URL || 'https://ofrc-website.pages.dev').replace(/\/$/, '');
 const DEFAULT_DESCRIPTION = 'Authentic paddleboat cruises aboard The Lillie on East Lake Tohopekaliga in St. Cloud, Florida, with the family-owned Old Florida Riverboat Co.';
+/* Business schema: only facts already published on the site. */
+const SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': ['TouristAttraction', 'LocalBusiness'],
+  name: 'Old Florida Riverboat Co.',
+  description: DEFAULT_DESCRIPTION,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/assets/hero-sunset-wide.jpg`,
+  telephone: '+1-407-495-1075',
+  email: 'Captain@oldfloridariverboatcompany.com',
+  priceRange: '$35 to $45 per guest; private charters from $800',
+  address: { '@type': 'PostalAddress', streetAddress: '1402 Lakeshore Blvd', addressLocality: 'St. Cloud', addressRegion: 'FL', postalCode: '34769', addressCountry: 'US' },
+  areaServed: ['St. Cloud', 'Kissimmee', 'Orlando', 'Lake Nona', 'Osceola County'].map((name) => ({ '@type': 'Place', name })),
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '16:00' },
+  ],
+  makesOffer: [
+    { '@type': 'Offer', name: 'Sunset Cruise', price: '45', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
+    { '@type': 'Offer', name: 'Day Cruise', price: '35', priceCurrency: 'USD', url: `${SITE_URL}/day-cruise/` },
+    { '@type': 'Offer', name: 'Private Charter', url: `${SITE_URL}/private-charters/` },
+  ],
+});
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap';
 const css = fs.readFileSync('src/css/site.css', 'utf8');
@@ -132,6 +155,7 @@ function layout(page, bodyHtml) {
 <meta property="og:image" content="${SITE_URL}/assets/hero-sunset-wide.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${SCHEMA}</script>
 ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${esc(FONTS)}">
