@@ -33,7 +33,7 @@ const SCHEMA = JSON.stringify({
   ],
   makesOffer: [
     { '@type': 'Offer', name: 'Sunset Cruise', price: '34.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
-    { '@type': 'Offer', name: 'Friday Evening Cruise', price: '29.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
+    { '@type': 'Offer', name: 'Friday Night Cruise', price: '29.99', priceCurrency: 'USD', url: `${SITE_URL}/sunset-cruise/` },
     { '@type': 'Offer', name: 'Afternoon Cruise', price: '19.99', priceCurrency: 'USD', url: `${SITE_URL}/day-cruise/` },
     { '@type': 'Offer', name: 'Private Charter', url: `${SITE_URL}/private-charters/` },
   ],
@@ -109,7 +109,7 @@ const PHONE = { label: '407-495-1075', href: 'tel:+14074951075' };
 function siteHeader(page) {
   const v2 = page.file.includes(`${path.sep}v2${path.sep}`) ? '/v2' : '';
   const ledger = `<div class="site-ledger"><div class="site-ledger__in">
-<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">Cruises from $19.99</span></div>
+<div class="site-ledger__left"><span class="site-ledger__dot" aria-hidden="true"></span><span>St. Cloud Lakefront Park</span><span class="site-ledger__sep site-ledger__more" aria-hidden="true">/</span><span class="site-ledger__more">New lower fares for 2027, from $19.99</span></div>
 <a href="${PHONE.href}">${PHONE.label}</a>
 </div></div>`;
   const brand = (href) => `<a class="site-brand" href="${href}"><span class="site-brand__top">Old Florida</span><span class="site-brand__name">Riverboat Co.</span></a>`;
